@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>YouTube+ | Explore the Unseen</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            html {
+                scroll-behavior: smooth;
+                scroll-padding-top: 90px;
+            }
+            body {
+                background: #0d0e12;
+                color: #f5f5f7;
+                font-family: Arial, Helvetica, sans-serif;
+            }
+            a {
+                text-decoration: none;
+                color: inherit;
+            }
+            :root {
+                --purple: #ad8cff;
+                --red: #ff343d;
+                --muted: #9295a2;
+                --card: #18191f;
+            }
+            .navbar {
+                min-height: 76px;
+                padding: 0 5.5%;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 25px;
+                background: #0d0e12;
+                border-bottom: 1px solid #292a31;
+                position: sticky;
+                top: 0;
+                z-index: 100;
+            }
+            .logo {
+                font-size: 24px;
+                font-weight: 800;
+                white-space: nowrap;
+            }
+            .logo span {
+                color: var(--red);
+            }
+            .play-icon {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 35px;
+                height: 35px;
+                margin-right: 5px;
+                background: var(--red);
+                color: white;
+                border-radius: 10px;
+                font-size: 15px;
+            }
+            .navbar nav {
+                display: flex;
+                gap: 28px;
+            }
+            .navbar nav a {
+                color: #b7b8c1;
+                font-size: 14px;
+                transition: 0.3s;
+            }
+            .navbar nav a:hover {
+                color: var(--purple);
+            }
+            .nav-right {
+                display: flex;
+                align-items: center;
+                gap: 18px;
+            }
+            .search-box {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                background: #1c1e26;
+                border: 1px solid #333540;
+                border-radius: 30px;
+                padding: 12px 17px;
+            }
+            .search-box input {
+                width: 145px;
+                background: transparent;
+                border: none;
+                outline: none;
+                color: white;
+            }
+            .search-box span {
+                color: white;
+                font-size: 20px;
+            }
+            .profile {
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                display: grid;
+                place-items: center;
+                background: var(--purple);
+                color: #17131e;
+                font-weight: bold;
+            }
+            .hero {
+                min-height: 580px;
+                margin: 12px 3%;
+                padding: 60px 5.5%;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 40px;
+                background:
+                linear-gradient(
+                90deg,
+                rgba(5, 7, 12, 0.92),
+                rgba(5, 7, 12, 0.25)
+                ),
+                linear-gradient(
+                0deg,
+                rgba(5, 7, 12, 0.55),
+                transparent
+                ),
+                url("../pro/Desert\ Meets\ Ocean\ Aerial\ View\ -\ Surreal\ Nature\ Desktop\ Wallpaper.jpg");
+                background-size: cover;
+                background-position: center;
+                border-radius: 12px;
+            }
+            .hero-content {
+                max-width: 650px;
+            }
+            .eyebrow {
+                color: var(--purple);
+                font-size: 12px;
+                font-weight: bold;
+                letter-spacing: 2.5px;
+                margin-bottom: 15px;
+            }
+            .hero h1 {
+                font-size: clamp(55px, 6vw, 90px);
+                line-height: 1.05;
+                margin-bottom: 25px;
+                letter-spacing: -3px;
+            }
+            .hero h1 span {
+                color: var(--purple);
+            }
+            .hero-description {
+                max-width: 570px;
+                color: #d1d1d8;
+                font-size: 17px;
+                line-height: 1.8;
+            }
+            .hero-buttons {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 15px;
+                margin-top: 35px;
+            }
+            .hero-buttons a {
+                display: inline-block;
+                padding: 16px 25px;
+                border-radius: 10px;
+                font-weight: bold;
+                transition: 0.3s;
+            }
+            .primary-btn {
+                background: var(--red);
+                color: white;
+            }
+            .primary-btn:hover {
+                background: #dc202a;
+                transform: translateY(-3px);
+            }
+            .secondary-btn {
+                background: rgba(255,255,255,0.12);
+                border: 1px solid rgba(255,255,255,0.25);
+                color: white;
+            }
+            .secondary-btn:hover {
+                background: rgba(255,255,255,0.23);
+            }
+            .hero-footer {
+                margin-top: 45px;
+                color: #c4c4ce;
+                font-size: 12px;
+                letter-spacing: 2px;
+            }
+            .popular {
+                width: 400px;
+                flex-shrink: 0;
+                padding: 28px;
+                background: rgba(17,18,23,0.88);
+                backdrop-filter: blur(15px);
+                border: 1px solid rgba(255,255,255,0.17);
+                border-radius: 22px;
+            }
+            .popular-heading {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 20px;
+            }
+            .popular-heading h2 {
+                font-size: 25px;
+            }
+            .live {
+                color: #ff5963;
+                font-size: 12px;
+            }
+            .popular-item {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                padding: 16px 0;
+                border-top: 1px solid rgba(255,255,255,0.12);
+            }
+            .popular-item > span {
+                color: var(--muted);
+                font-weight: bold;
+            }
+            .popular-item img {
+                width: 85px;
+                height: 65px;
+                object-fit: cover;
+                border-radius: 9px;
+            }
+            .popular-item h3 {
+                font-size: 14px;
+                margin-bottom: 5px;
+            }
+            .popular-item p,
+            .popular-item small {
+                color: var(--muted);
+                font-size: 12px;
+            }
+            .section {
+                padding: 55px 5.5%;
+            }
+            .section-heading {
+                display: flex;
+                align-items: flex-end;
+                justify-content: space-between;
+                gap: 20px;
+                margin-bottom: 30px;
+            }
+            .section-heading .eyebrow {
+                margin-bottom: 10px;
+            }
+            .section-heading h2 {
+                font-size: 32px;
+                letter-spacing: -1px;
+            }
+            .section-heading h2 span {
+                color: var(--purple);
+            }
+            .section-heading > a {
+                color: var(--purple);
+                font-size: 14px;
+                margin-bottom: 7px;
+            }
+            .section-heading .hot {
+                color: #ff5963;
+            }
+            .video-grid {
+                display: grid;
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 25px;
+            }
+            .video-card {
+                min-width: 0;
+                cursor: pointer;
+            }
+            .thumbnail {
+                width: 100%;
+                height: 185px;
+                position: relative;
+                overflow: hidden;
+                border-radius: 13px;
+                background: var(--card);
+            }
+            .thumbnail img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: transform 0.4s ease;
+            }
+            .video-card:hover .thumbnail img {
+                transform: scale(1.07);
+            }
+            .duration {
+                position: absolute;
+                right: 10px;
+                bottom: 10px;
+                background: rgba(0,0,0,0.85);
+                color: white;
+                padding: 5px 7px;
+                border-radius: 5px;
+                font-size: 11px;
+            }
+            .video-card h3 {
+                font-size: 15px;
+                margin-top: 13px;
+                margin-bottom: 8px;
+            }
+            .video-card p {
+                color: #b3b4be;
+                font-size: 13px;
+                margin-bottom: 7px;
+            }
+            .video-card small {
+                color: #858896;
+                font-size: 12px;
+            }
+            .channel-info {
+                display: flex;
+                align-items: center;
+                gap: 11px;
+                margin-top: 13px;
+            }
+            .channel-info img {
+                width: 38px;
+                height: 38px;
+                border-radius: 50%;
+                object-fit: cover;
+            }
+            .channel-info h3 {
+                font-size: 14px;
+                margin: 0 0 5px;
+            }
+            .channel-info p {
+                font-size: 12px;
+                color: #b0b0bb;
+                margin: 0 0 4px;
+            }
+            .channel-info small {
+                color: var(--purple);
+                font-size: 11px;
+            }
+            .progress {
+                position: absolute;
+                height: 4px;
+                background: rgba(255,255,255,0.35);
+                bottom: 0;
+                left: 0;
+                width: 100%;
+            }
+            .progress span {
+                display: block;
+                height: 100%;
+                background: var(--red);
+            }
+            .trending-grid {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 22px;
+            }
+            .trending-card {
+                display: flex;
+                align-items: center;
+                gap: 16px;
+                background: #18191f;
+                padding: 13px;
+                border-radius: 13px;
+                transition: 0.3s;
+            }
+            .trending-card:hover {
+                background: #22232c;
+                transform: translateY(-3px);
+            }
+            .rank {
+                color: var(--purple);
+                font-size: 22px;
+                font-weight: bold;
+            }
+            .trending-card > img {
+                width: 145px;
+                height: 105px;
+                border-radius: 9px;
+                object-fit: cover;
+            }
+            .trending-info {
+                min-width: 0;
+            }
+            .trend-tag {
+                color: #ff626b;
+                font-size: 10px;
+                font-weight: bold;
+            }
+            .trending-info h3 {
+                font-size: 15px;
+                margin: 8px 0;
+            }
+            .trending-info p,
+            .trending-info small {
+                color: var(--muted);
+                font-size: 12px;
+                margin-top: 5px;
+            }
+            .channel-grid {
+                display: grid;
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 22px;
+            }
+            .channel-card {
+                background: #18191f;
+                border: 1px solid #292a32;
+                border-radius: 15px;
+                padding: 25px 15px;
+                text-align: center;
+                transition: 0.3s;
+            }
+            .channel-card:hover {
+                transform: translateY(-5px);
+                border-color: var(--purple);
+            }
+            .channel-card > img {
+                width: 85px;
+                height: 85px;
+                object-fit: cover;
+                border-radius: 50%;
+                margin-bottom: 15px;
+            }
+            .channel-card h3 {
+                font-size: 15px;
+                margin-bottom: 8px;
+            }
+            .channel-card p,
+            .channel-card small {
+                display: block;
+                color: var(--muted);
+                font-size: 12px;
+                margin-bottom: 8px;
+            }
+            .follow-btn {
+                display: inline-block;
+                margin-top: 12px;
+                padding: 10px 22px;
+                border-radius: 20px;
+                background: var(--purple);
+                color: #17131e;
+                font-size: 13px;
+                font-weight: bold;
+            }
+            .follow-btn:hover {
+                background: white;
+            }
+            .footer {
+                padding: 40px 5.5%;
+                border-top: 1px solid #292a31;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 25px;
+            }
+            .footer p,
+            .footer small {
+                color: #9295a2;
+                font-size: 12px;
+            }
+            .footer-links {
+                display: flex;
+                gap: 22px;
+            }
+            .footer-links a {
+                color: #b5b6bf;
+                font-size: 12px;
+            }
+            .footer-links a:hover {
+                color: var(--purple);
+            }
+            @media (max-width: 1050px) {
+                .hero {
+                    padding: 45px 4%;
+                }
+                .popular {
+                    width: 350px;
+                }
+                .video-grid {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+            }
+            @media (max-width: 800px) {
+                .navbar {
+                    flex-wrap: wrap;
+                    padding: 15px 5%;
+                }
+                .navbar nav {
+                    order: 3;
+                    width: 100%;
+                    justify-content: center;
+                    flex-wrap: wrap;
+                    gap: 18px;
+                }
+                .hero {
+                    flex-direction: column;
+                    align-items: flex-start;
+                }
+                .popular {
+                    width: 100%;
+                }
+                .channel-grid {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+                .trending-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+            @media (max-width: 550px) {
+                .nav-right {
+                    width: 100%;
+                    justify-content: space-between;
+                }
+                .search-box {
+                    flex: 1;
+                }
+                .search-box input {
+                    width: 100%;
+                }
+                .hero {
+                    margin: 8px;
+                    padding: 35px 22px;
+                }
+                .hero h1 {
+                    font-size: 52px;
+                }
+                .hero-description {
+                    font-size: 15px;
+                }
+                .section {
+                    padding: 40px 5%;
+                }
+                .section-heading h2 {
+                    font-size: 24px;
+                }
+                .video-grid,
+                .channel-grid {
+                    grid-template-columns: 1fr;
+                }
+                .thumbnail {
+                    height: 220px;
+                }
+                .trending-card > img {
+                    width: 100px;
+                    height: 85px;
+                }
+                .footer {
+                    flex-direction: column;
+                    align-items: flex-start;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header class="navbar">
+            <a href="#home" class="logo">
+                <span class="play-icon">▶</span>
+                YouTube<span>+</span>
+            </a>
+            <nav>
+                <a href="#home">Home</a>
+                <a href="#recommended">Explore</a>
+                <a href="#continue">Continue Watching</a>
+                <a href="#trending">Trending</a>
+                <a href="#channels">Channels</a>
+            </nav>
+            <div class="nav-right">
+                <div class="search-box">
+                    <input type="search" placeholder="Search videos...">
+                    <span>⌕</span>
+                </div>
+                <div class="profile">C</div>
+            </div>
+        </header>
+        <main>
+            <section class="hero" id="home">
+                <div class="hero-content">
+                    <p class="eyebrow">✦ EDITOR'S PICK</p>
+                    <h1>
+                        Explore the<br>
+                        <span>Unseen.</span>
+                    </h1>
+                    <p class="hero-description">
+                        Discover extraordinary places, breathtaking journeys
+                        and stories that inspire you to explore beyond
+                        the ordinary.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#recommended" class="primary-btn">
+                            ▶ Explore Videos
+                        </a>
+                        <a href="#trending" class="secondary-btn">
+                            Discover More
+                        </a>
+                    </div>
+                    <p class="hero-footer">
+                        4K ULTRA HD &nbsp; • &nbsp; TRAVEL & ADVENTURE
+                    </p>
+                </div>
+                <aside class="popular">
+                    <div class="popular-heading">
+                        <div>
+                            <p class="eyebrow">WHAT'S POPULAR</p>
+                            <h2>Trending Now</h2>
+                        </div>
+                        <span class="live">● LIVE</span>
+                    </div>
+                    <div class="popular-item">
+                        <span>01</span>
+                        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=200" alt="Mount
